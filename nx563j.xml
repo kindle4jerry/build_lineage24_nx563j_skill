@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest for the Nubia NX563J (msm8998) LineageOS 24.0 build.
+
+  These projects are maintained by kindle4jerry / not part of the upstream
+  LineageOS manifest. They are listed here so that `repo sync` fetches and
+  updates them together with the rest of the tree instead of leaving them as
+  standalone git clones.
+
+  The existing checkouts in this tree are already git clones of these
+  branches; the next `repo sync` will adopt them (repo migrates the old
+  .git directory layout) and keep the local branches/commits.
+
+  The msm8998 CAF HALs are currently on lineage-23.2-caf-msm8998 branches;
+  update the revision attributes here if those branches are renamed later.
+-->
+<manifest>
+
+  <remote name="kindle4jerry"
+          fetch="https://github.com/kindle4jerry" />
+
+  <!-- Device tree / kernel / vendor -->
+  <project path="device/nubia/nx563j"
+           name="android_device_nubia_nx563j"
+           remote="kindle4jerry"
+           revision="lineage-24.0" />
+
+  <project path="device/nubia/msm8998-common"
+           name="android_device_nubia_msm8998-common"
+           remote="kindle4jerry"
+           revision="lineage-24.0" />
+
+  <project path="kernel/nubia/msm8998"
+           name="android_kernel_nubia_msm8998"
+           remote="kindle4jerry"
+           revision="lineage-24.0-port" />
+
+  <project path="vendor/nubia"
+           name="android_vendor_nubia"
+           remote="kindle4jerry"
+           revision="los-24.0" />
+
+  <!-- msm8998 CAF audio/display/media HALs -->
+  <project path="hardware/qcom-caf/msm8998/audio"
+           name="android_hardware_qcom_audio"
+           remote="kindle4jerry"
+           revision="lineage-23.2-caf-msm8998" />
+
+  <project path="hardware/qcom-caf/msm8998/display"
+           name="android_hardware_qcom_display"
+           remote="kindle4jerry"
+           revision="lineage-23.2-caf-msm8998" />
+
+  <project path="hardware/qcom-caf/msm8998/media"
+           name="android_hardware_qcom_media"
+           remote="kindle4jerry"
+           revision="lineage-23.2-caf-msm8998" />
+
+  <!--
+    LineageOS 24.0's upstream manifest still provides hardware/qcom-caf/common,
+    but its linkfile list no longer creates hardware/qcom-caf/msm8998/Android.bp
+    (msm8998 CAF HALs were dropped from the 24.0 manifest). Add it back here so
+    the msm8998 HAL directory gets the soong_namespace file, same as the
+    LineageOS 22.2 manifest did.
+  -->
+  <extend-project name="LineageOS/android_hardware_qcom-caf_common">
+    <linkfile src="os_pickup.bp"
+              dest="hardware/qcom-caf/msm8998/Android.bp" />
+  </extend-project>
+
+</manifest>
